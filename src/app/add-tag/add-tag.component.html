@@ -1,0 +1,74 @@
+<div class="container mt-5">
+    <h1 class="text-center mb-5">Ajouter un tag</h1>
+    <div class="row justify-content-center">
+        <div class="col-md-6">
+            <form [formGroup]="tagForm" (ngSubmit)="addTag()" class="shadow p-4 rounded">
+                <div class="mb-3">
+                    <label for="name" class="form-label">Nom du tag <span class="text-danger">*</span></label>
+                    <input 
+                        type="text" 
+                        class="form-control" 
+                        id="name" 
+                        formControlName="name"
+                        [class.is-invalid]="name?.invalid && name?.touched">
+                    <div class="invalid-feedback" *ngIf="name?.invalid && name?.touched">
+                        <span *ngIf="name?.errors?.['required']">Le nom est requis</span>
+                        <span *ngIf="name?.errors?.['minlength']">Le nom doit contenir au moins 3 caractères</span>
+                    </div>
+                </div>
+
+                <div class="mb-3">
+                    <label for="description" class="form-label">Description</label>
+                    <textarea 
+                        class="form-control" 
+                        id="description" 
+                        formControlName="description"
+                        rows="3"></textarea>
+                </div>
+
+                <div class="mb-3">
+                    <label for="color" class="form-label">Couleur</label>
+                    <div class="d-flex gap-2 flex-wrap">
+                        <div *ngFor="let c of colors" class="form-check">
+                            <input 
+                                type="radio" 
+                                class="form-check-input" 
+                                [id]="'color-' + c" 
+                                [value]="c" 
+                                formControlName="color">
+                            <label class="form-check-label" [for]="'color-' + c">
+                                <span class="badge" [style.background-color]="c" style="cursor: pointer;">{{ c }}</span>
+                            </label>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="mb-3">
+                    <label for="status" class="form-label">Statut <span class="text-danger">*</span></label>
+                    <select 
+                        class="form-select" 
+                        id="status" 
+                        formControlName="status"
+                        [class.is-invalid]="status?.invalid && status?.touched">
+                        <option *ngFor="let s of statusList" [value]="s">
+                            {{ s === 'active' ? 'Actif' : 'Inactif' }}
+                        </option>
+                    </select>
+                    <div class="invalid-feedback" *ngIf="status?.invalid && status?.touched">
+                        <span *ngIf="status?.errors?.['required']">Le statut est requis</span>
+                    </div>
+                </div>
+
+                <div class="d-flex gap-2">
+                    <button 
+                        type="submit" 
+                        class="btn btn-success flex-grow-1"
+                        [disabled]="tagForm.invalid">
+                        Ajouter
+                    </button>
+                    <a routerLink="/tag/list" class="btn btn-secondary">Annuler</a>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
